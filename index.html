@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="format-detection" content="telephone=no">
+    
     <title>MODERNII | Links</title>
     <style>
         :root {
@@ -32,6 +35,8 @@
             align-items: center;
             justify-content: center;
             padding: 2rem;
+            /* Prevents horizontal scrolling on small screens */
+            overflow-x: hidden; 
         }
 
         /* --- Logo & Header --- */
@@ -40,6 +45,7 @@
             margin-bottom: 2.5rem;
             position: relative;
             animation: fadeInDown 1s ease-out;
+            width: 100%;
         }
 
         .logo-placeholder {
@@ -88,7 +94,7 @@
             max-width: 480px;
             display: flex;
             flex-direction: column;
-            gap: 1.2rem; /* Matches spacing for ALL buttons */
+            gap: 1.2rem;
         }
 
         .link-card {
@@ -104,8 +110,9 @@
             align-items: center;
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
             overflow: hidden;
-            width: 100%; /* Ensures uniform width */
+            width: 100%;
             cursor: pointer;
+            -webkit-tap-highlight-color: transparent; /* Removes blue tap box on mobile */
         }
 
         .link-card span {
@@ -156,9 +163,17 @@
             font-weight: 800;
         }
 
+        /* Added !important to FORCE the color to stay dark */
         .link-card.special-gold span {
-            color: #1a1a1a;
+            color: #1a1a1a !important; 
             text-shadow: none;
+            text-decoration: none !important;
+        }
+        
+        /* Extra safety: if the phone makes it a link, force it to be dark */
+        .link-card.special-gold a {
+            color: #1a1a1a !important;
+            text-decoration: none !important;
         }
 
         .link-card.special-gold:hover {
@@ -174,6 +189,7 @@
             color: #555;
             text-transform: uppercase;
             letter-spacing: 2px;
+            text-align: center;
         }
 
         /* --- Animations --- */
@@ -228,13 +244,13 @@
             <span>Whatsapp</span>
         </a>
     </div>
+
     <footer>
         © 2026 Formația Modern Music
     </footer>
 
     <script>
         function copyNumber(element) {
-            // Updated to match your WhatsApp number
             const phoneNumber = "+40 761 225 868"; 
             
             navigator.clipboard.writeText(phoneNumber).then(() => {
