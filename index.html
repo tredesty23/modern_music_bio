@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODERNII | Links</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c);
+            --cyan-glow: #00ffff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(179, 135, 40, 0.05) 0%, transparent 50%);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* --- Logo & Header --- */
+        .profile-container {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: #000;
+            border: 2px solid #b38728;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 2px rgba(179, 135, 40, 0.5));
+        }
+
+        p.tagline {
+            color: #ccc;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* --- Link Buttons --- */
+        .links-container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem; /* Matches spacing for ALL buttons */
+        }
+
+        .link-card {
+            position: relative;
+            text-decoration: none;
+            padding: 1.2rem 2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+            width: 100%; /* Ensures uniform width */
+            cursor: pointer;
+        }
+
+        .link-card span {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        /* Standard Hover Effect (Glass buttons) */
+        .link-card:not(.special-gold):hover {
+            transform: scale(1.02);
+            border-color: var(--cyan-glow);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .link-card:not(.special-gold)::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: 1;
+        }
+
+        .link-card:not(.special-gold):hover::before {
+            left: 100%;
+        }
+
+        .link-card:not(.special-gold):hover span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- SPECIAL GOLD BUTTON STYLES --- */
+        .link-card.special-gold {
+            background: var(--gold-gradient);
+            border: 1px solid #b38728;
+            color: #000;
+            font-weight: 800;
+        }
+
+        .link-card.special-gold span {
+            color: #1a1a1a;
+            text-shadow: none;
+        }
+
+        .link-card.special-gold:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(179, 135, 40, 0.6);
+            filter: brightness(1.1);
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .link-card {
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .link-card:nth-child(1) { animation-delay: 0.2s; }
+        .link-card:nth-child(2) { animation-delay: 0.3s; }
+        .link-card:nth-child(3) { animation-delay: 0.4s; }
+        .link-card:nth-child(4) { animation-delay: 0.5s; }
+        .link-card:nth-child(5) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <div class="logo-placeholder">
+            <img src="logo.jpg" alt="Modernii Logo" class="profile-img">
+        </div>
+        <h1>Modernii</h1>
+        <p class="tagline">Sunetul momentelor tale ❤️</p>
+        <p class="tagline">Urmărește-ne și convinge-te!</p>
+    </div>
+
+    <div class="links-container">
+        
+        <div class="link-card special-gold" onclick="copyNumber(this)">
+            <span>+40 761 225 868</span>
+        </div>
+
+        <a href="https://www.tiktok.com/@modern_music._?_r=1&_t=ZN-92vXOurrhgM" class="link-card" target="_blank">
+            <span>TikTok</span>
+        </a>
+        <a href="https://www.instagram.com/modern_music._?igsh=b2E0dG16c2dodWc0" class="link-card" target="_blank">
+            <span>Instagram</span>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=100067172933448&mibextid=wwXIfr" class="link-card" target="_blank">
+            <span>Facebook</span>
+        </a>
+        <a href="https://wa.me/40761225868" class="link-card">
+            <span>Whatsapp</span>
+        </a>
+    </div>
+    <footer>
+        © 2026 Formația Modern Music
+    </footer>
+
+    <script>
+        function copyNumber(element) {
+            // Updated to match your WhatsApp number
+            const phoneNumber = "+40 761 225 868"; 
+            
+            navigator.clipboard.writeText(phoneNumber).then(() => {
+                const originalText = element.querySelector('span').innerText;
+                element.querySelector('span').innerText = "✓ Copied!";
+                setTimeout(() => {
+                    element.querySelector('span').innerText = originalText;
+                }, 2000);
+            });
+        }
+    </script>
+
+</body>
+</html>
